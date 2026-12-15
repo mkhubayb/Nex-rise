@@ -59,6 +59,27 @@ a.servicecard{display:flex;flex-direction:column;min-width:0;min-height:15rem}a.
 .company .mission-card{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,2fr);align-items:start;gap:clamp(1rem,3vw,3rem)}
 .company .mission-card .lead{max-width:none;margin:0}
 @media(max-width:610px){.company .mission-card{grid-template-columns:1fr;gap:.65rem}}
+
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+.hero-panels{display:grid;align-items:start}
+.hero-panels .slide{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .23s ease,visibility 0s linear .23s}
+.hero-panels .slide.is-current{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .23s ease}
+.hero .slide-title{font-size:clamp(4.05rem,9.4vw,10.3rem);line-height:.88;letter-spacing:-.085em;font-weight:840;max-width:13ch;margin:1.12rem 0 1.4rem}
+.hero .slide-event .slide-title{font-size:clamp(3.85rem,8.4vw,8.5rem)}
+.hero-selector{min-width:0;justify-self:start}
+.slide-controls{position:absolute;z-index:2;inset-block-start:1.4rem;inset-inline-start:0;display:flex;gap:.42rem;flex-wrap:wrap;max-width:100%}
+.slide-controls[hidden]{display:none}
+.slide-controls button{appearance:none;min-height:44px;border:1px solid #728d98;border-radius:0;padding:.48rem .68rem;background:#111f2c;color:#ebf5f5;cursor:pointer;font:700 .83rem/1.2 var(--sans)}
+.slide-controls button:hover{border-color:#b2e8e9;background:#213947}
+.slide-controls button[aria-pressed=true]{background:#e8f5f4;border-color:#e8f5f4;color:#10222c}
+.slide-controls button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.slide-actions{min-width:14.25rem;grid-auto-rows:minmax(47px,auto)}
+.slide-actions a{white-space:nowrap}
+.hero .art{transition:filter .35s ease}
+.hero[data-slide="1"] .art{filter:hue-rotate(325deg) saturate(.83)}
+.hero[data-slide="2"] .art{filter:hue-rotate(38deg)}
+@media(max-width:610px){.hero .slide-title{font-size:clamp(3.05rem,12.1vw,5rem);line-height:.92}.hero .slide-event .slide-title{font-size:clamp(2.95rem,11vw,4.8rem)}.hero .loc{display:none}.hero .slide-controls{margin-top:0}.hero .slide-actions{display:grid;grid-template-columns:1fr;width:min(100%,15rem);min-width:0}.hero .hero-layout{padding-block:5.35rem 2.6rem}.hero .slide-controls{inset-block-start:.95rem}}
+@media(prefers-reduced-motion:reduce){.hero .art,.hero-panels .slide,.hero-panels .slide.is-current{transition:none}}
 </style></head><body><svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><filter id="nexrise-night-logo" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 0 0 0 2" result="darkPixels"/><feComposite in="darkPixels" in2="SourceAlpha" operator="in" result="letterMask"/><feFlood flood-color="#eef7f8" result="ivory"/><feComposite in="ivory" in2="letterMask" operator="in" result="lightLetters"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="lightLetters"/></feMerge></filter></defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap">
@@ -86,8 +107,25 @@ a.servicecard{display:flex;flex-direction:column;min-width:0;min-height:15rem}a.
 <g fill="#abf6f8" opacity=".82"><circle cx="259" cy="309" r="3"/><circle cx="520" cy="128" r="3"/><circle cx="706" cy="130" r="3"/><circle cx="829" cy="471" r="2.6"/><circle cx="671" cy="660" r="2.6"/><circle cx="780" cy="96" r="2.8"/></g>
 <g fill="none" stroke="#91c9d2" opacity=".38"><path d="M744 88h65m-32-32v65M423 667h72m-36-36v68M339 284h57"/><circle cx="777" cy="88" r="18"/><circle cx="459" cy="667" r="18"/></g>
 </svg></div>
-<div class="wrap hero-layout"><div class="hero-copy"><p class="micro"><i></i>NexRise Events SPC · Conferences &amp; exhibitions</p><h1 id="hero-title">Business<br>meets here.</h1><p>Meet the people shaping AI, HR and business growth. Discover NexRise conferences and exhibitions in Kuala Lumpur.</p></div></div>
-<div class="wrap hero-footer"><div class="loc"><strong>Upcoming in Malaysia</strong><span>HR Conference · AI Summit</span></div><div class="outline-txt" aria-hidden="true">Ideas in focus.<br>People in the room.</div><div class="actions"><a class="button" href="#events">Explore conferences</a><a class="button line" href="#services">Explore other services</a></div></div>
+<div class="wrap hero-layout">
+<h1 id="hero-title" class="sr-only">NexRise Events</h1>
+<div class="slide-controls" role="group" aria-label="Homepage slides" hidden>
+<button type="button" aria-controls="home-slides" aria-pressed="true">Events</button>
+<button type="button" aria-controls="home-slides" aria-pressed="false">HR Conference</button>
+<button type="button" aria-controls="home-slides" aria-pressed="false">AI Summit</button>
+</div><span class="sr-only" role="status" aria-atomic="true" id="slide-status"></span>
+<div class="hero-panels" id="home-slides">
+  <div class="hero-copy slide is-current" data-name="NexRise Events" data-primary="#events" data-primary-label="Explore conferences" data-secondary="#services" data-secondary-label="Explore other services" aria-hidden="false">
+    <p class="micro"><i></i>NexRise Events SPC · Conferences &amp; exhibitions</p><h2 class="slide-title">Business<br>meets here.</h2><p>Meet the people shaping AI, HR and business growth. Discover NexRise conferences and exhibitions in Kuala Lumpur.</p>
+  </div>
+  <div class="hero-copy slide slide-event" data-name="HR Conference" data-primary="premium-hr-conference-2027/index.html" data-primary-label="View the HR Conference" data-secondary="#events" data-secondary-label="All conferences" aria-hidden="true">
+    <p class="micro"><i></i>24 March 2027 · Kuala Lumpur</p><h2 class="slide-title">Premium HR<br>Conference.</h2><p>A day for HR and people leaders to compare approaches to talent, technology and the future of work.</p>
+  </div>
+  <div class="hero-copy slide slide-event" data-name="AI Summit" data-primary="malaysia-ai-summit-2027/index.html" data-primary-label="View the AI Summit" data-secondary="#events" data-secondary-label="All conferences" aria-hidden="true">
+    <p class="micro"><i></i>September 2027 · Kuala Lumpur</p><h2 class="slide-title">Malaysia<br>AI Summit.</h2><p>Two days of practical AI talks, live demos and an exhibition for business and technology teams.</p>
+  </div>
+</div></div>
+<div class="wrap hero-footer"><div class="hero-selector"><div class="loc"><strong>Upcoming in Malaysia</strong><span>HR Conference · AI Summit</span></div></div><div class="outline-txt" aria-hidden="true">Ideas in focus.<br>People in the room.</div><div class="actions slide-actions"><a class="button" href="#events">Explore conferences</a><a class="button line" href="#services">Explore other services</a></div></div>
 </section>
 <section class="section events" id="events"><div class="wrap"><div class="events-heading"><div><p class="micro"><i></i>NexRise Events SPC</p><h2>Upcoming events.</h2></div><p class="lead">Two business conferences in Kuala Lumpur. Explore the programmes, find the right event for your team, or talk to us about sponsoring and exhibiting.</p></div>
 <div class="event-list">
@@ -134,5 +172,35 @@ a.servicecard{display:flex;flex-direction:column;min-width:0;min-height:15rem}a.
 <footer class="footer" id="contact"><div class="wrap"><div class="footer-grid"><div><a href="#main" class="brand mark footer-brand" aria-label="NexRise Group home"><img class="mark-light" src="nexrise-logo.png" width="645" height="133" alt="NexRise Group"></a><p class="micro"><i></i>Contact NexRise</p><h2>Let’s talk.</h2><p>Tell us what you’re working on.</p></div><div class="footer-links"><a href="mailto:hr.operations@nex-rise.com">Business enquiries · hr.operations@nex-rise.com</a><a href="mailto:conference@nex-rise.com">Conference enquiries · conference@nex-rise.com</a><a href="mailto:khubayb@nex-rise.com">Sponsorships · khubayb@nex-rise.com</a></div></div><p class="legal">NEXRISE GROUP &nbsp; / &nbsp; BAHRAIN · INDIA</p></div></footer>
 <script>
 (()=>{const menu=document.querySelector('.menu');menu?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.removeAttribute('open')));})();
+
+(()=>{
+ const hero=document.querySelector('.hero');
+ const panels=Array.from(hero.querySelectorAll('.slide'));
+ const group=hero.querySelector('.slide-controls');
+ const buttons=Array.from(group.querySelectorAll('button'));
+ const [primary,secondary]=hero.querySelectorAll('.slide-actions a');
+ const status=hero.querySelector('#slide-status');
+ let active=0;
+ function show(n){
+  if(n===active)return;
+  active=n;
+  const data=panels[n].dataset;
+  panels.forEach((p,i)=>{p.classList.toggle('is-current',i===n);p.setAttribute('aria-hidden',String(i!==n));});
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+  primary.setAttribute('href',data.primary);primary.textContent=data.primaryLabel;
+  secondary.setAttribute('href',data.secondary);secondary.textContent=data.secondaryLabel;
+  hero.dataset.slide=String(n);
+  status.textContent=data.name+', slide '+String(n+1)+' of '+String(panels.length);
+ }
+ group.hidden=false;
+ buttons.forEach((b,i)=>{
+  b.addEventListener('click',()=>show(i));
+  b.addEventListener('keydown',e=>{
+   const next=e.key==='ArrowRight'?(i+1)%buttons.length:e.key==='ArrowLeft'?(i+buttons.length-1)%buttons.length:e.key==='Home'?0:e.key==='End'?buttons.length-1:null;
+   if(next===null)return;
+   e.preventDefault();buttons[next].focus({preventScroll:true});show(next);
+  });
+ });
+})();
 </script></body></html>
 
