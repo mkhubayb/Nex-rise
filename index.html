@@ -80,6 +80,16 @@ a.servicecard{display:flex;flex-direction:column;min-width:0;min-height:15rem}a.
 .hero[data-slide="2"] .art{filter:hue-rotate(38deg)}
 @media(max-width:610px){.hero .slide-title{font-size:clamp(3.05rem,12.1vw,5rem);line-height:.92}.hero .slide-event .slide-title{font-size:clamp(2.95rem,11vw,4.8rem)}.hero .loc{display:none}.hero .slide-controls{margin-top:0}.hero .slide-actions{display:grid;grid-template-columns:1fr;width:min(100%,15rem);min-width:0}.hero .hero-layout{padding-block:5.35rem 2.6rem}.hero .slide-controls{inset-block-start:.95rem}}
 @media(prefers-reduced-motion:reduce){.hero .art,.hero-panels .slide,.hero-panels .slide.is-current{transition:none}}
+
+.slide-controls{align-items:center}
+.slide-controls .slide-toggle{width:44px;height:44px;min-height:44px;display:grid;place-items:center;padding:0;border-radius:50%;background:#132434b8;border:1px solid #728d98;color:#ecf9fc}
+.slide-controls .slide-toggle:hover{background:#254453;border-color:#a4cbd4}
+@media(max-width:400px){.slide-controls{gap:.27rem}.slide-controls button{padding-inline:.42rem;font-size:.76rem}.slide-controls .slide-toggle{width:38px;padding:0}}
+.slide-toggle span{width:.68rem;height:.76rem;border-inline:.17rem solid currentColor}
+.slide-toggle[data-playing="false"] span{width:0;height:0;border:0;border-top:.44rem solid transparent;border-bottom:.44rem solid transparent;border-left:.69rem solid currentColor;margin-left:.15rem}
+.hero-panels .slide{transform:translateX(14px);transition:opacity .42s ease,transform .42s ease,visibility 0s linear .42s}
+.hero-panels .slide.is-current{transform:translateX(0);transition:opacity .42s ease,transform .42s ease}
+@media(prefers-reduced-motion:reduce){.hero-panels .slide,.hero-panels .slide.is-current{transform:none;transition:none}}
 </style></head><body><svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><filter id="nexrise-night-logo" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 0 0 0 2" result="darkPixels"/><feComposite in="darkPixels" in2="SourceAlpha" operator="in" result="letterMask"/><feFlood flood-color="#eef7f8" result="ivory"/><feComposite in="ivory" in2="letterMask" operator="in" result="lightLetters"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="lightLetters"/></feMerge></filter></defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap">
@@ -109,10 +119,11 @@ a.servicecard{display:flex;flex-direction:column;min-width:0;min-height:15rem}a.
 </svg></div>
 <div class="wrap hero-layout">
 <h1 id="hero-title" class="sr-only">NexRise Events</h1>
-<div class="slide-controls" role="group" aria-label="Homepage slides" hidden>
-<button type="button" aria-controls="home-slides" aria-pressed="true">Events</button>
-<button type="button" aria-controls="home-slides" aria-pressed="false">HR Conference</button>
-<button type="button" aria-controls="home-slides" aria-pressed="false">AI Summit</button>
+<div class="slide-controls" role="group" aria-label="Homepage slideshow controls" hidden>
+<button class="slide-toggle" type="button" aria-controls="home-slides" aria-label="Pause slideshow"><span aria-hidden="true"></span></button>
+<button class="slide-dot" type="button" aria-controls="home-slides" aria-pressed="true">Events</button>
+<button class="slide-dot" type="button" aria-controls="home-slides" aria-pressed="false">HR Conference</button>
+<button class="slide-dot" type="button" aria-controls="home-slides" aria-pressed="false">AI Summit</button>
 </div><span class="sr-only" role="status" aria-atomic="true" id="slide-status"></span>
 <div class="hero-panels" id="home-slides">
   <div class="hero-copy slide is-current" data-name="NexRise Events" data-primary="#events" data-primary-label="Explore conferences" data-secondary="#services" data-secondary-label="Explore other services" aria-hidden="false">
@@ -177,30 +188,53 @@ a.servicecard{display:flex;flex-direction:column;min-width:0;min-height:15rem}a.
  const hero=document.querySelector('.hero');
  const panels=Array.from(hero.querySelectorAll('.slide'));
  const group=hero.querySelector('.slide-controls');
- const buttons=Array.from(group.querySelectorAll('button'));
- const [primary,secondary]=hero.querySelectorAll('.slide-actions a');
+ const dots=Array.from(group.querySelectorAll('.slide-dot'));
+ const toggle=group.querySelector('.slide-toggle');
+ const actions=hero.querySelector('.slide-actions');
+ const [primary,secondary]=actions.querySelectorAll('a');
  const status=hero.querySelector('#slide-status');
- let active=0;
- function show(n){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const delay=5000;
+ let active=0,timer,playing=!reduced.matches;
+ function show(n,announce=false){
   if(n===active)return;
   active=n;
   const data=panels[n].dataset;
   panels.forEach((p,i)=>{p.classList.toggle('is-current',i===n);p.setAttribute('aria-hidden',String(i!==n));});
-  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+  dots.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
   primary.setAttribute('href',data.primary);primary.textContent=data.primaryLabel;
   secondary.setAttribute('href',data.secondary);secondary.textContent=data.secondaryLabel;
   hero.dataset.slide=String(n);
-  status.textContent=data.name+', slide '+String(n+1)+' of '+String(panels.length);
+  if(announce)status.textContent=data.name+', slide '+String(n+1)+' of '+String(panels.length);
+ }
+ function schedule(){
+  clearTimeout(timer);
+  if(!playing||document.hidden||actions.matches(':focus-within')||actions.matches(':hover')||dots.includes(document.activeElement))return;
+  timer=setTimeout(()=>{show((active+1)%panels.length);schedule();},delay);
+ }
+ function setPlaying(next){
+  playing=next;
+  toggle.dataset.playing=String(playing);
+  toggle.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow');
+  schedule();
  }
  group.hidden=false;
- buttons.forEach((b,i)=>{
-  b.addEventListener('click',()=>show(i));
+ toggle.addEventListener('click',()=>setPlaying(!playing));
+ dots.forEach((b,i)=>{
+  b.addEventListener('click',()=>{show(i,true);schedule();});
   b.addEventListener('keydown',e=>{
-   const next=e.key==='ArrowRight'?(i+1)%buttons.length:e.key==='ArrowLeft'?(i+buttons.length-1)%buttons.length:e.key==='Home'?0:e.key==='End'?buttons.length-1:null;
+   const next=e.key==='ArrowRight'?(i+1)%dots.length:e.key==='ArrowLeft'?(i+dots.length-1)%dots.length:e.key==='Home'?0:e.key==='End'?dots.length-1:null;
    if(next===null)return;
-   e.preventDefault();buttons[next].focus({preventScroll:true});show(next);
+   e.preventDefault();dots[next].focus({preventScroll:true});show(next,true);schedule();
   });
  });
+ hero.addEventListener('focusin',schedule);
+ hero.addEventListener('focusout',()=>queueMicrotask(schedule));
+ actions.addEventListener('mouseenter',schedule);
+ actions.addEventListener('mouseleave',schedule);
+ document.addEventListener('visibilitychange',schedule);
+ reduced.addEventListener('change',e=>setPlaying(!e.matches));
+ setPlaying(playing);
 })();
 </script></body></html>
 
