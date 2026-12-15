@@ -1174,5 +1174,74 @@
     opacity: 0.5!important;
 }
     </style>
+
+    <!-- NexRise AI Summit homepage announcement -->
+    <style>
+      #summit-announcement {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        box-sizing: border-box;
+        width: min(92vw, 31rem);
+        width: min(92vw, 496px);
+        max-height: 88vh;
+        overflow: auto;
+        border: 1px solid #b9c6ba;
+        border-top: 7px solid #aa5038;
+        border-radius: 12px;
+        padding: clamp(22px, 5vw, 38px);
+        background: #f5f0e6;
+        color: #183d34;
+        box-shadow: 0 22px 75px #10241fc0;
+        font: 16px/1.5 system-ui, -apple-system, sans-serif;
+      }
+      #summit-announcement::backdrop { background: rgba(16, 32, 28, .65); }
+      #summit-announcement .summit-close {
+        position: absolute; top: 8px; right: 8px;
+        width: 44px; height: 44px; border: 0; border-radius: 50%;
+        color: #183d34; background: #e4ebdf;
+        font: 28px/1 system-ui, sans-serif;
+        cursor: pointer;
+      }
+      #summit-announcement .summit-kicker {
+        margin: 0 28px 12px 0; color: #873c2b;
+        font-size: 13px; font-weight: 750; letter-spacing: .07em; text-transform: uppercase;
+      }
+      #summit-announcement h2 {
+        margin: 0 0 12px; color: #183d34;
+        font: 400 clamp(30px, 6vw, 44px)/1.06 Georgia, serif;
+        letter-spacing: -.035em; text-transform: none;
+      }
+      #summit-announcement p { margin: 0 0 16px; color: #3f5349; }
+      #summit-announcement .summit-cta {
+        display: inline-flex; align-items: center; min-height: 46px;
+        padding: 10px 16px; border-radius: 6px;
+        background: #183d34; color: #fffcf6; font-weight: 750; text-decoration: none;
+      }
+      #summit-announcement .summit-close:hover { background: #d2dfd2; }
+      #summit-announcement .summit-cta:hover { background: #28534a; }
+      #summit-announcement :focus-visible { outline: 3px solid #aa5038; outline-offset: 4px; }
+    </style>
+    <dialog id="summit-announcement" aria-labelledby="summit-announcement-title" aria-describedby="summit-announcement-description">
+      <button class="summit-close" type="button" aria-label="Close AI Summit announcement" autofocus>&times;</button>
+      <p class="summit-kicker">September 2027 &middot; Kuala Lumpur</p>
+      <h2 id="summit-announcement-title">Malaysia AI, Innovation &amp; Business Growth Summit 2027</h2>
+      <p id="summit-announcement-description">Two days of practical AI talks, live demos and an exhibition. Explore delegate, sponsor and exhibitor opportunities.</p>
+      <a class="summit-cta" href="/malaysia-ai-summit-2027/">Explore the AI Summit</a>
+    </dialog>
+    <script>
+      (function () {
+        var dialog = document.getElementById('summit-announcement');
+        if (!dialog || typeof dialog.showModal !== 'function') return;
+        var key = 'nexrise-ai-summit-2027-announcement';
+        try { if (window.sessionStorage.getItem(key)) return; } catch (error) {}
+        dialog.querySelector('.summit-close').addEventListener('click', function () { dialog.close(); });
+        window.setTimeout(function () {
+          if (dialog.open) return;
+          dialog.showModal();
+          try { window.sessionStorage.setItem(key, 'shown'); } catch (error) {}
+        }, 850);
+      }());
+    </script>
   </body>
 </html>
